@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply m-0 p-0 box-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-white min-h-screen overflow-x-hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background-light/20 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-b from-primary to-secondary rounded-full;
+  }
+
+  ::selection {
+    @apply bg-primary text-white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-background-light/30 backdrop-blur-xl border border-white/10 shadow-glass;
+  }
+
+  .glass-dark {
+    @apply bg-background-light/50 backdrop-blur-xl border border-white/5 shadow-glass;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+
+  .gradient-bg {
+    @apply bg-gradient-to-br from-primary via-secondary to-purple-600;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-glow-primary;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-semibold
+           transition-all duration-300 hover:scale-105 hover:shadow-glow-primary
+           active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl bg-background-light/50 backdrop-blur-sm border border-white/10
+           text-white font-semibold transition-all duration-300 hover:scale-105 hover:bg-background-light/70
+           active:scale-95 focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 rounded-xl border-2 border-primary text-primary hover:bg-primary/10
+           transition-all duration-300 hover:scale-105 active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl bg-background-light/30 backdrop-blur-sm border border-white/10
+           text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
+           transition-all duration-300;
+  }
+
+  .quiz-option {
+    @apply w-full p-4 rounded-xl glass cursor-pointer transition-all duration-300
+           hover:scale-[1.02] hover:shadow-glow-primary flex items-center gap-3;
+  }
+
+  .quiz-option-selected {
+    @apply border-2 border-primary bg-primary/20 shadow-glow-primary;
+  }
+
+  .quiz-option-correct {
+    @apply border-2 border-success bg-success/20 shadow-glow-primary;
+  }
+
+  .quiz-option-wrong {
+    @apply border-2 border-danger bg-danger/20 shadow-glow-primary;
+  }
+}
+
+@layer utilities {
+  .blob {
+    @apply absolute rounded-full mix-blend-multiply filter blur-2xl opacity-30;
+  }
+
+  .bg-soft-gradient {
+    @apply bg-gradient-to-br from-background via-background-light to-primary/10;
+  }
+}
